@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seir-yucatan"
+version = "1.0.0"
+description = "Sistema de modelación epidemiológica COVID-19 basado en EDO, redes complejas y agentes, aplicado al estado de Yucatán."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "J. Rogelio Pérez Buendía" },
+    { name = "Yuriria Cortés Poza", email = "yuriria.cortes@iimas.unam.mx" },
+]
+keywords = ["epidemiology", "SEIR", "COVID-19", "agent-based-model", "complex-networks", "Yucatán"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "networkx>=3.1",
+    "mesa>=2.1,<3.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+    "pydantic>=2.0",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "jupyter>=1.0",
+    "nbstripout>=0.6",
+]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.4",
+]
+
+[project.scripts]
+seir-yucatan = "seir_yucatan.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/yuriria-cortes/seir-yucatan"
+Repository = "https://github.com/yuriria-cortes/seir-yucatan"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]

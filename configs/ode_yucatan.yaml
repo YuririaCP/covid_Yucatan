@@ -1,0 +1,17 @@
+# Configuración EDO — Yucatán
+# Población total del estado de Yucatán (INEGI/SSY, 2020-2023).
+start_date: "2020-03-15"
+
+model:
+  N: 2259098
+  beta: 0.45
+  sigma: 0.192     # 1/5.2 días (incubación)
+  gamma: 0.10      # 1/10 días (periodo infeccioso)
+  eta: 0.02
+  rho: 0.0714
+  mu: 0.01
+
+simulation:
+  days: 365
+  initial_exposed: 10
+  initial_infected: 0

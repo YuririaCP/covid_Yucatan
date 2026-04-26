@@ -1,0 +1,20 @@
+# Configuración ABM — mundo sintético tipo Yucatán
+seed: 42
+
+graph:
+  n_municipios: 15
+  avg_neighbors: 3
+
+model:
+  agents_per_municipio: null       # null => se reparte según población
+  population_scale: 3000           # total de agentes
+  grid_size: 18
+  beta_contact: 0.18
+  sigma: 0.192
+  gamma: 0.10
+  migration_prob: 0.03
+  initial_infected: 5
+  seed: 42
+
+simulation:
+  days: 120

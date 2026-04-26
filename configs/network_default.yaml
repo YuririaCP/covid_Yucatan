@@ -1,0 +1,12 @@
+# Configuración red libre de escala
+model:
+  n: 2000
+  m: 3
+  beta: 0.35
+  sigma: 0.192
+  gamma: 0.10
+  seed: 42
+
+simulation:
+  days: 200
+  initial_infected: 5
